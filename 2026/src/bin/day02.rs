@@ -1,30 +1,11 @@
-use std::env;
-use std::fs::File;
-use std::io::prelude::*;
-use std::path::Path;
+use aoc_2026::common::input::*;
+use aoc_2026::common::maths::*;
 
 use std::collections::HashMap;
 
-fn get_input() -> Vec<char> {
-    let args: Vec<String> = env::args().collect();
-
-    let path = Path::new(&args[1]);
-    let display = path.display();
-
-    let mut file = match File::open(&path) {
-        Err(err) => panic!("Couldn't open {}: {}", display, err),
-        Ok(file) => file,
-    };
-
-    let mut s = String::new();
-    match file.read_to_string(&mut s) {
-        Err(err) => panic!("Couldn't read {}: {}", display, err),
-        Ok(_) => (),
-    }
-
-    s.split("\n")
-        .filter(|s| s.len() != 0)
-        .map(|s| s.to_string())
+fn parse_input(input: &Vec<String>) -> Vec<char> {
+    input
+        .iter()
         .map(|s| s.chars().collect::<Vec<char>>())
         .collect::<Vec<Vec<char>>>()
         .get(0)
@@ -41,10 +22,6 @@ fn calc_distance(current: i64, next: i64) -> i64 {
     }
 }
 
-fn pos_mod(a: i64, b: i64) -> i64 {
-    return ((a % b) + b) % b;
-}
-
 fn part1(input: &Vec<char>) -> i64 {
     let mapping = HashMap::from([('r', 0), ('o', 1), ('y', 2), ('g', 3), ('b', 4), ('v', 5)]);
 
@@ -55,15 +32,6 @@ fn part1(input: &Vec<char>) -> i64 {
             (*value, distance + calc_distance(current, *value))
         })
         .1
-
-    // for c in input.iter() {
-    //     let value = mapping.get(c).unwrap();
-    //
-    //     total_distance += calc_distance(current_position, *value);
-    //     current_position = *value;
-    // }
-    //
-    // total_distance
 }
 
 fn part2(input: &Vec<char>) -> i64 {
@@ -110,7 +78,31 @@ fn part2(input: &Vec<char>) -> i64 {
 }
 
 fn main() {
-    let input = get_input();
+    let input = parse_input(&get_input());
     println!("Part 1: {:?}", part1(&input));
     println!("Part 2: {:?}", part2(&input));
+}
+
+#[cfg(test)]
+mod tests_day02 {
+    use super::*;
+
+    #[test]
+    fn test_example_part1() {
+        assert_eq!(part1(&"obbvb".chars().collect::<Vec<char>>()), 16);
+        assert_eq!(part1(&"roygbv".chars().collect::<Vec<char>>()), 11);
+        assert_eq!(part1(&"vbgyor".chars().collect::<Vec<char>>()), 30);
+        assert_eq!(part1(&"vvvvvv".chars().collect::<Vec<char>>()), 35);
+    }
+
+    #[test]
+    fn test_example_part2() {
+        assert_eq!(part2(&"rybryb".chars().collect::<Vec<char>>()), 32);
+        assert_eq!(part2(&"vrvbvg".chars().collect::<Vec<char>>()), 33);
+        assert_eq!(part2(&"groovyyoyo".chars().collect::<Vec<char>>()), 55);
+        assert_eq!(
+            part2(&"roygbvroygbvroygbv".chars().collect::<Vec<char>>()),
+            103
+        );
+    }
 }

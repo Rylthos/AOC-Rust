@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "day02"
+name = "aoc_2026"
 version = "0.1.0"
