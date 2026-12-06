@@ -124,7 +124,7 @@ fn main() {
 }
 
 #[cfg(test)]
-mod tests_day04 {
+mod tests_day05 {
     use super::*;
 
     #[test]

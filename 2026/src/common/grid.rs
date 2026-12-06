@@ -1,4 +1,29 @@
+use std::hash::Hash;
+
+use std::collections::HashMap;
 use std::collections::HashSet;
+
+use super::pos::*;
+
+#[derive(Debug, Clone)]
+pub struct Grid<P, T> {
+    pub grid: HashMap<P, T>,
+    pub inverse_grid: HashMap<T, P>,
+}
+
+impl<P: Eq + Hash + Copy, T: Eq + Hash + Copy> Grid<P, T> {
+    pub fn new() -> Grid<P, T> {
+        Grid {
+            grid: HashMap::new(),
+            inverse_grid: HashMap::new(),
+        }
+    }
+
+    pub fn insert(&mut self, value: T, position: P) {
+        self.grid.insert(position, value);
+        self.inverse_grid.insert(value, position);
+    }
+}
 
 pub fn parse_sparse_grid(
     input: &Vec<String>,
